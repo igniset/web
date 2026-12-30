@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" role="img" aria-label="Igniset">
+  <style>
+    .ink { fill: #14112b; }
+    .ember { stroke: #ff5a1f; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f5f4fa; }
+    }
+  </style>
+  <g transform="translate(2,0) scale(0.96)">
+    <path class="ember" d="M 10.20 53.00 L 32.85 13.77" stroke-width="6" stroke-linecap="round"/>
+    <path class="ink" fill-rule="evenodd" d="M 34.12 25.17 A 6.40 6.40 0 0 1 45.20 25.17 L 57.98 47.30 A 5.80 5.80 0 0 1 52.95 56.00 L 22.70 56.00 A 2.70 2.70 0 0 1 20.00 53.30 L 20.00 52.70 A 2.70 2.70 0 0 1 22.70 50.00 L 50.11 50.00 A 1.44 1.44 0 0 0 51.36 47.84 L 50.41 46.20 A 2.00 2.00 0 0 0 48.68 45.20 L 32.60 45.20 A 5.80 5.80 0 0 1 27.57 36.50 Z M 41.39 30.57 A 2.00 2.00 0 0 0 37.93 30.57 L 34.68 36.20 A 2.00 2.00 0 0 0 36.41 39.20 L 42.91 39.20 A 2.00 2.00 0 0 0 44.64 36.20 Z"/>
+  </g>
+  <text class="ink" x="74" y="43" font-family="'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="600" letter-spacing="-0.03em">igniset</text>
+</svg>

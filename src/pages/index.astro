@@ -1,0 +1,2036 @@
+---
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Igniset · Build your own business operations</title>
+		<meta
+			name="description"
+			content="Igniset is a business operations framework in active development where people and AI agents run daily work inside clear boundaries."
+		/>
+		<meta property="og:title" content="Igniset · Build your own business operations" />
+		<meta
+			property="og:description"
+			content="Run your business with people and AI agents inside clear boundaries. In active development."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://igniset.dev" />
+		<meta property="og:image" content="https://igniset.dev/brand/igniset-mark-badge.svg" />
+		<meta name="twitter:card" content="summary" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<a class="skip-link button-sm" href="#main">Skip to content</a>
+
+		<header class="nav-shell">
+			<nav class="floating-nav" aria-label="Primary">
+				<a class="brand" href="/" aria-current="page" aria-label="Igniset home">
+					<img src="/brand/igniset-logo-light.svg" alt="Igniset" height="24" />
+				</a>
+				<div class="nav-links">
+					<a class="title-4 nav-link" href="#why">Why Igniset</a>
+					<a class="title-4 nav-link" href="#how">How it works</a>
+					<a class="title-4 nav-link" href="#faq">FAQ</a>
+				</div>
+				<button
+					type="button"
+					class="menu-toggle"
+					id="menu-toggle"
+					aria-expanded="false"
+					aria-controls="mobile-menu"
+					aria-label="Open menu"
+				>
+					<span class="bar bar-1"></span>
+					<span class="bar bar-2"></span>
+				</button>
+			</nav>
+		</header>
+
+		<div class="mobile-menu" id="mobile-menu" hidden aria-hidden="true">
+			<div class="mobile-menu-inner">
+				<a class="heading-5 mobile-link" href="#why">Why Igniset</a>
+				<a class="heading-5 mobile-link" href="#how">How it works</a>
+				<a class="heading-5 mobile-link" href="#faq">FAQ</a>
+			</div>
+		</div>
+
+		<main id="main">
+			<section class="hero">
+				<div class="container hero-grid">
+					<div class="hero-copy">
+						<div class="status-pill">
+							<span class="pulse-dot" aria-hidden="true"></span>
+							<span class="caption-4">In active development</span>
+						</div>
+						<h1 class="heading-1 hero-heading">
+							Build your own<br />business operations.
+						</h1>
+						<p class="body-3 hero-sub">
+							Manage orders, stock, pricing, and approvals in one place where staff and AI agents
+							share the same rules. Routine work moves forward, sensitive decisions wait for your
+							approval, and updates never risk live records.
+						</p>
+						<p class="caption-2 hero-proof">
+							Currently in active development. More updates will be shared here ahead of the first
+							preview.
+						</p>
+					</div>
+
+					<aside class="hero-visual" aria-label="Interactive approval preview">
+						<div class="demo-outer">
+							<div class="demo-tabs" role="tablist" aria-label="Example operations">
+								<button
+									type="button"
+									class="demo-tab button-Xsm is-active"
+									role="tab"
+									aria-selected="true"
+									data-demo="0"
+								>
+									Restock
+								</button>
+								<button
+									type="button"
+									class="demo-tab button-Xsm"
+									role="tab"
+									aria-selected="false"
+									data-demo="1"
+								>
+									Discount
+								</button>
+								<button
+									type="button"
+									class="demo-tab button-Xsm"
+									role="tab"
+									aria-selected="false"
+									data-demo="2"
+								>
+									Refund
+								</button>
+							</div>
+
+							<div class="demo-inner" id="demo-body">
+								<div class="demo-top">
+									<span class="title-3 demo-title" id="demo-title">Restock threshold</span>
+									<span class="state-pill caption-3 is-pending" id="status-pill">
+										Needs approval
+									</span>
+								</div>
+								<p class="body-6 demo-summary" id="demo-summary">
+									Ceramic Mug demand rose over the past 31 days.
+								</p>
+								<div class="change-panel" id="change-box">
+									<div class="change-row">
+										<span class="body-6 change-key" id="demo-key">Reorder point</span>
+										<span class="mono-num">
+											<span class="val-old" id="demo-old">23</span>
+											<span class="val-arrow" aria-hidden="true">→</span>
+											<span class="val-new" id="demo-new">47</span>
+										</span>
+									</div>
+									<p class="caption-5 change-note" id="demo-note">
+										Operations assistant · Owner approval
+									</p>
+								</div>
+								<div class="demo-actions">
+									<button type="button" class="btn-gate btn-approve button-sm" id="btn-approve">
+										Approve
+									</button>
+									<button type="button" class="btn-gate btn-decline button-sm" id="btn-deny">
+										Decline
+									</button>
+									<button type="button" class="btn-gate btn-undo button-sm" id="btn-undo" hidden>
+										Undo
+									</button>
+								</div>
+								<p class="caption-5 demo-feedback" id="demo-feedback" aria-live="polite"></p>
+							</div>
+						</div>
+					</aside>
+				</div>
+			</section>
+
+			<section class="section section-muted" id="why">
+				<div class="container">
+					<h2 class="heading-3 section-heading reveal">
+						Stuck between too rigid<br />and too fragile.
+					</h2>
+
+					<div class="problem-grid">
+						<article class="card reveal">
+							<div class="scene-frame" aria-hidden="true">
+								<svg class="scene-svg" viewBox="0 0 280 140" fill="none">
+									<!-- Rigid nested ERP menu layers -->
+									<rect x="20" y="18" width="116" height="96" rx="8" fill="#ffffff" stroke="#d5d2df" stroke-width="1.5"/>
+									<rect x="30" y="30" width="52" height="6" rx="3" fill="#e4e2eb"/>
+									<rect x="30" y="44" width="96" height="14" rx="4" fill="#f2f1f7"/>
+									<rect x="30" y="64" width="96" height="14" rx="4" fill="#f2f1f7"/>
+									<rect x="30" y="84" width="96" height="14" rx="4" fill="#f2f1f7"/>
+
+									<!-- Second nested menu -->
+									<rect x="96" y="34" width="112" height="82" rx="8" fill="#ffffff" stroke="#c5c1d1" stroke-width="1.5"/>
+									<rect x="106" y="46" width="92" height="14" rx="4" fill="#f2f1f7"/>
+									<rect x="106" y="66" width="92" height="14" rx="4" fill="#14112b"/>
+									<rect x="114" y="71" width="44" height="4" rx="2" fill="#ffffff"/>
+									<rect x="106" y="86" width="92" height="14" rx="4" fill="#f2f1f7"/>
+
+									<!-- Locked wall & padlock -->
+									<g class="erp-lock">
+										<rect x="192" y="48" width="66" height="58" rx="8" fill="#14112b"/>
+										<path d="M217 72 V66 A8 8 0 0 1 233 66 V72" stroke="#ff5a1f" stroke-width="2.5" stroke-linecap="round"/>
+										<rect x="213" y="72" width="24" height="18" rx="4" fill="#ff5a1f"/>
+										<circle cx="225" cy="81" r="2.5" fill="#14112b"/>
+									</g>
+
+									<!-- AI agent dot trying to navigate menus and bouncing off lock -->
+									<g class="erp-agent">
+										<circle cx="0" cy="0" r="6" fill="#ff5a1f"/>
+										<circle cx="0" cy="0" r="10" stroke="#ff5a1f" stroke-width="1.5" opacity="0.35"/>
+									</g>
+								</svg>
+							</div>
+							<span class="card-tag caption-3">Old ERPs</span>
+							<p class="body-2 card-line">Built for clicking menus, not AI agents.</p>
+							<p class="body-6 card-detail">
+								Slow to adapt and hard to delegate, with no clear checkpoint when an assistant
+								touches live business records.
+							</p>
+						</article>
+
+						<article class="card reveal">
+							<div class="scene-frame" aria-hidden="true">
+								<svg class="scene-svg" viewBox="0 0 280 140" fill="none">
+									<!-- Raw record grid -->
+									<rect x="20" y="20" width="144" height="100" rx="8" fill="#ffffff" stroke="#d5d2df" stroke-width="1.5"/>
+									<rect x="30" y="32" width="38" height="6" rx="3" fill="#c5c1d1"/>
+									<rect x="78" y="32" width="32" height="6" rx="3" fill="#c5c1d1"/>
+									<rect x="120" y="32" width="34" height="6" rx="3" fill="#c5c1d1"/>
+									<line x1="20" y1="46" x2="164" y2="46" stroke="#e4e2eb" stroke-width="1.5"/>
+
+									<!-- Row 1 -->
+									<rect x="30" y="56" width="40" height="8" rx="4" fill="#e4e2eb"/>
+									<rect x="78" y="56" width="28" height="8" rx="4" fill="#e4e2eb"/>
+									<rect x="116" y="56" width="38" height="8" rx="4" fill="#e4e2eb"/>
+
+									<!-- Row 2 (direct unchecked edit) -->
+									<rect x="30" y="74" width="40" height="8" rx="4" fill="#e4e2eb"/>
+									<rect class="crud-cell" x="76" y="72" width="36" height="12" rx="4" fill="#fff0ea" stroke="#ff5a1f" stroke-width="1.5"/>
+									<rect x="118" y="74" width="36" height="8" rx="4" fill="#e4e2eb"/>
+
+									<!-- Row 3 -->
+									<rect x="30" y="94" width="40" height="8" rx="4" fill="#e4e2eb"/>
+									<rect x="78" y="94" width="28" height="8" rx="4" fill="#e4e2eb"/>
+									<rect x="116" y="94" width="38" height="8" rx="4" fill="#e4e2eb"/>
+
+									<!-- Direct beam from cell to live rule (no gate) -->
+									<line class="crud-beam" x1="164" y1="78" x2="188" y2="78" stroke="#ff5a1f" stroke-width="2" stroke-dasharray="4 3"/>
+
+									<!-- Live business rule silently breaking -->
+									<g class="crud-rule">
+										<rect x="188" y="42" width="72" height="72" rx="8" fill="#14112b"/>
+										<rect x="200" y="56" width="36" height="5" rx="2.5" fill="#8b85a1"/>
+										<rect x="200" y="67" width="48" height="5" rx="2.5" fill="#4f4868"/>
+										<!-- Status indicator flips to broken red X -->
+										<circle class="rule-ok" cx="224" cy="92" r="10" fill="#047857"/>
+										<path class="rule-ok" d="M219.5 92 L222.5 95 L228.5 89" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+										<circle class="rule-bad" cx="224" cy="92" r="10" fill="#be123c"/>
+										<path class="rule-bad" d="M220 88 L228 96 M228 88 L220 96" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+									</g>
+								</svg>
+							</div>
+							<span class="card-tag caption-3">Data and app tools</span>
+							<p class="body-2 card-line">Made for records and screens, not live decisions.</p>
+							<p class="body-6 card-detail">
+								Even with built in AI assistants, changing a rule blurs straight into editing live
+								data with no operational safety net.
+							</p>
+						</article>
+
+						<article class="card reveal">
+							<div class="scene-frame" aria-hidden="true">
+								<svg class="scene-svg" viewBox="0 0 280 140" fill="none">
+									<!-- Island 1: Orders -->
+									<rect x="18" y="34" width="60" height="54" rx="8" fill="#ffffff" stroke="#c5c1d1" stroke-width="1.5"/>
+									<rect x="28" y="46" width="26" height="5" rx="2.5" fill="#14112b"/>
+									<rect x="28" y="57" width="40" height="4" rx="2" fill="#e4e2eb"/>
+									<rect x="28" y="66" width="32" height="4" rx="2" fill="#e4e2eb"/>
+
+									<!-- Island 2: Chat -->
+									<rect x="110" y="22" width="60" height="50" rx="8" fill="#ffffff" stroke="#c5c1d1" stroke-width="1.5"/>
+									<rect x="120" y="34" width="34" height="5" rx="2.5" fill="#14112b"/>
+									<rect x="120" y="45" width="40" height="4" rx="2" fill="#e4e2eb"/>
+									<rect x="120" y="54" width="24" height="4" rx="2" fill="#e4e2eb"/>
+
+									<!-- Island 3: Sheet (missing data) -->
+									<rect x="202" y="40" width="60" height="54" rx="8" fill="#14112b"/>
+									<rect x="212" y="52" width="40" height="5" rx="2.5" fill="#4f4868"/>
+									<rect x="212" y="63" width="28" height="4" rx="2" fill="#4f4868"/>
+									<circle class="glue-warn" cx="246" cy="78" r="8" fill="#ff5a1f"/>
+									<text class="glue-warn" x="246" y="81.5" text-anchor="middle" fill="#ffffff" font-family="Geist, sans-serif" font-size="10" font-weight="600">?</text>
+
+									<!-- Disconnected dashed bridges -->
+									<path d="M78 56 Q94 46 110 46" stroke="#c5c1d1" stroke-width="1.5" stroke-dasharray="4 4"/>
+									<path d="M170 50 Q186 52 202 62" stroke="#c5c1d1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+									<!-- Data packet that drops into the gap between Chat and Sheet -->
+									<rect class="glue-packet" x="0" y="0" width="12" height="12" rx="3" fill="#ff5a1f"/>
+								</svg>
+							</div>
+							<span class="card-tag caption-3">Spreadsheets and glue</span>
+							<p class="body-2 card-line">Every handoff drops context and accountability.</p>
+							<p class="body-6 card-detail">
+								Orders live in one tool, rules live in chat threads, and nobody trusts an AI
+								assistant anywhere near the real numbers.
+							</p>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="how">
+				<div class="container">
+					<h2 class="heading-3 section-heading reveal">
+						Two separate loops.<br />One system.
+					</h2>
+					<div class="loops-grid">
+						<article class="loop-card is-build reveal">
+							<div class="loop-scene" aria-hidden="true">
+								<svg class="scene-svg" viewBox="0 0 420 150" fill="none">
+									<!-- Draft rule card -->
+									<rect x="18" y="34" width="98" height="82" rx="8" fill="#ffffff" stroke="#c5c1d1" stroke-width="1.5"/>
+									<rect x="30" y="48" width="42" height="6" rx="3" fill="#14112b"/>
+									<rect x="30" y="62" width="74" height="5" rx="2.5" fill="#e4e2eb"/>
+									<rect x="30" y="74" width="58" height="5" rx="2.5" fill="#e4e2eb"/>
+									<rect x="30" y="90" width="44" height="14" rx="4" fill="#fff0ea" stroke="#ff5a1f" stroke-width="1.2"/>
+
+									<!-- Connector 1 -->
+									<line x1="116" y1="75" x2="156" y2="75" stroke="#c5c1d1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+									<!-- Center safety check gate -->
+									<rect x="156" y="28" width="108" height="94" rx="10" fill="#14112b"/>
+									<rect x="170" y="44" width="54" height="5" rx="2.5" fill="#8b85a1"/>
+									<rect x="170" y="56" width="80" height="5" rx="2.5" fill="#352f5c"/>
+									<rect class="build-scan" x="170" y="52" width="80" height="2" rx="1" fill="#ff5a1f"/>
+									<circle class="build-ok" cx="210" cy="92" r="14" fill="#047857"/>
+									<path class="build-ok" d="M204 92 L208.5 96.5 L216.5 87.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+									<!-- Connector 2 -->
+									<line x1="264" y1="75" x2="304" y2="75" stroke="#c5c1d1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+									<!-- Live release stack with reversible arc -->
+									<rect x="304" y="34" width="98" height="82" rx="8" fill="#ffffff" stroke="#14112b" stroke-width="1.5"/>
+									<rect x="316" y="48" width="48" height="6" rx="3" fill="#14112b"/>
+									<rect class="build-live" x="316" y="64" width="74" height="16" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="1.2"/>
+									<rect x="316" y="88" width="74" height="16" rx="4" fill="#f2f1f7"/>
+									<!-- Clean rollback indicator arrow -->
+									<path class="build-revert" d="M382 126 C366 136 338 136 324 124" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/>
+									<path class="build-revert" d="M324 124 L331 124 M324 124 L326 131" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/>
+
+									<!-- Moving update pulse -->
+									<circle class="build-pulse" cx="0" cy="0" r="5" fill="#ff5a1f"/>
+								</svg>
+							</div>
+							<div class="loop-body">
+								<div class="loop-head">
+									<h3 class="title-1 loop-name">Build</h3>
+									<span class="caption-3 loop-pill">Shaping how work runs</span>
+								</div>
+								<p class="body-6 loop-desc">
+									Adjust rules and workflows safely. Every update is checked for conflicts first
+									and can be rolled back cleanly without losing records.
+								</p>
+								<div class="flow-track" aria-label="Build flow">
+									<span class="flow-step caption-4">Model process</span>
+									<span class="flow-arrow" aria-hidden="true">→</span>
+									<span class="flow-step caption-4">Check safety</span>
+									<span class="flow-arrow" aria-hidden="true">→</span>
+									<span class="flow-step caption-4 is-soft">Release or undo</span>
+								</div>
+							</div>
+						</article>
+
+						<article class="loop-card is-operate reveal">
+							<div class="loop-scene is-dark" aria-hidden="true">
+								<svg class="scene-svg" viewBox="0 0 420 150" fill="none">
+									<!-- Staff & AI actor nodes -->
+									<rect x="18" y="26" width="94" height="42" rx="8" fill="#221d42" stroke="#352f5c" stroke-width="1.5"/>
+									<circle cx="36" cy="47" r="7" fill="#ffffff"/>
+									<rect x="52" y="44" width="44" height="6" rx="3" fill="#c5c1d1"/>
+
+									<rect x="18" y="82" width="94" height="42" rx="8" fill="#221d42" stroke="#ff5a1f" stroke-width="1.5"/>
+									<circle cx="36" cy="103" r="7" fill="#ff5a1f"/>
+									<rect x="52" y="100" width="44" height="6" rx="3" fill="#ffc2ab"/>
+
+									<!-- Converging lines to Approval Gate -->
+									<path d="M112 47 H134 V75 H156" stroke="#4f4868" stroke-width="1.5"/>
+									<path d="M112 103 H134 V75 H156" stroke="#ff5a1f" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+									<!-- Human Approval Gate -->
+									<rect x="156" y="30" width="108" height="90" rx="10" fill="#221d42" stroke="#4f4868" stroke-width="1.5"/>
+									<rect x="170" y="44" width="60" height="5" rx="2.5" fill="#c5c1d1"/>
+									<rect x="170" y="56" width="80" height="5" rx="2.5" fill="#4f4868"/>
+									<!-- Pending amber pill -> Approved green check -->
+									<rect class="op-wait" x="178" y="76" width="64" height="24" rx="12" fill="#3d1d12" stroke="#ff5a1f" stroke-width="1.5"/>
+									<circle class="op-wait" cx="194" cy="88" r="4" fill="#ff5a1f"/>
+									<rect class="op-wait" x="204" y="85.5" width="26" height="5" rx="2.5" fill="#ffc2ab"/>
+
+									<rect class="op-pass" x="178" y="76" width="64" height="24" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+									<path class="op-pass" d="M203 88 L208 93 L218 83" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+									<!-- Connector to Live Records -->
+									<line x1="264" y1="75" x2="304" y2="75" stroke="#4f4868" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+									<!-- Live business record & audit log -->
+									<rect x="304" y="34" width="98" height="82" rx="8" fill="#221d42" stroke="#352f5c" stroke-width="1.5"/>
+									<rect x="316" y="48" width="52" height="6" rx="3" fill="#ffffff"/>
+									<rect class="op-record" x="316" y="64" width="74" height="16" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+									<rect x="316" y="88" width="74" height="14" rx="4" fill="#14112b"/>
+									<circle class="op-record" cx="326" cy="95" r="3" fill="#6ee7b7"/>
+									<rect x="334" y="93" width="44" height="4" rx="2" fill="#8b85a1"/>
+
+									<!-- Proposal pulse pausing at gate then advancing -->
+									<circle class="op-pulse" cx="0" cy="0" r="5" fill="#ff5a1f"/>
+								</svg>
+							</div>
+							<div class="loop-body">
+								<div class="loop-head">
+									<h3 class="title-1 loop-name">Operate</h3>
+									<span class="caption-3 loop-pill is-ember-pill">Running daily decisions</span>
+								</div>
+								<p class="body-6 loop-desc">
+									Staff and AI assistants work inside the same boundaries. Sensitive actions pause
+									for human sign off and leave a clear record.
+								</p>
+								<div class="flow-track" aria-label="Operate flow">
+									<span class="flow-step caption-4">Propose action</span>
+									<span class="flow-arrow" aria-hidden="true">→</span>
+									<span class="flow-step caption-4">Check limits</span>
+									<span class="flow-arrow" aria-hidden="true">→</span>
+									<span class="flow-step caption-4 is-ember">Human approval</span>
+								</div>
+							</div>
+						</article>
+					</div>
+
+					<div class="cap-grid">
+						<article class="cap-card reveal">
+							<h3 class="title-2 cap-title">Shared boundaries for people and AI</h3>
+							<p class="body-6 cap-body">
+								Every assistant inherits the exact limits of the person guiding it. No hidden
+								shortcuts, no separate permission tangle to maintain.
+							</p>
+						</article>
+						<article class="cap-card reveal">
+							<h3 class="title-2 cap-title">Approval before risky changes</h3>
+							<p class="body-6 cap-body">
+								Routine lookups run immediately. Discounts, refunds, pricing updates, and stock
+								changes pause with a plain summary until someone signs off.
+							</p>
+						</article>
+						<article class="cap-card reveal">
+							<h3 class="title-2 cap-title">Changes without downtime or data loss</h3>
+							<p class="body-6 cap-body">
+								Adjust workflows while your team keeps working. Updates are checked beforehand
+								and can be undone cleanly if something feels wrong.
+							</p>
+						</article>
+						<article class="cap-card reveal">
+							<h3 class="title-2 cap-title">Internal desks and customer pages together</h3>
+							<p class="body-6 cap-body">
+								Run back office operations and public facing pages from the same rules and live
+								records, instead of keeping two systems in sync.
+							</p>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="section section-muted" id="faq">
+				<div class="container faq-wrap">
+					<h2 class="heading-3 section-heading reveal">Questions</h2>
+					<div class="faq-list">
+						<details class="faq-item reveal">
+							<summary class="title-3 faq-q">What is Igniset?</summary>
+							<p class="body-6 faq-a">
+								Igniset is a business operations framework built so people and AI agents can work
+								together inside clear rules and approvals.
+							</p>
+						</details>
+						<details class="faq-item reveal">
+							<summary class="title-3 faq-q">Is it ready to use today?</summary>
+							<p class="body-6 faq-a">
+								Not yet. Igniset is in active development. Check back here for updates when the
+								first preview is ready.
+							</p>
+						</details>
+						<details class="faq-item reveal">
+							<summary class="title-3 faq-q">How is this different from an old ERP?</summary>
+							<p class="body-6 faq-a">
+								Legacy ERPs were built for clicking menus and slow custom work. Igniset is designed
+								from day one for both staff and AI agents to operate safely.
+							</p>
+						</details>
+						<details class="faq-item reveal">
+							<summary class="title-3 faq-q">How is this different from data or app tools?</summary>
+							<p class="body-6 faq-a">
+								Tools made for editing records or generating screens mix rule changes with daily
+								work. Igniset separates Build from Operate so routine tasks and updates stay safe.
+							</p>
+						</details>
+						<details class="faq-item reveal">
+							<summary class="title-3 faq-q">Can AI change my live business without asking?</summary>
+							<p class="body-6 faq-a">
+								No. Sensitive decisions pause for human approval with a clear summary of what will
+								change before anything takes effect.
+							</p>
+						</details>
+						<details class="faq-item reveal">
+							<summary class="title-3 faq-q">Who owns my business data?</summary>
+							<p class="body-6 faq-a">
+								You do. Your records, rules, and complete decision history stay with your company,
+								and you can bring your own AI provider without markups.
+							</p>
+						</details>
+					</div>
+				</div>
+			</section>
+
+			<section class="section section-cta">
+				<div class="container cta-wrap reveal">
+					<h2 class="heading-2 cta-heading">Built carefully from the ground up.</h2>
+					<p class="body-3 cta-sub">
+						Igniset is taking shape now. Check back here as we prepare the first preview.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<div class="footer-top">
+					<div class="footer-brand">
+						<a href="/" aria-label="Igniset home">
+							<img src="/brand/igniset-logo-dark.svg" alt="Igniset" height="24" />
+						</a>
+						<p class="body-6 footer-tagline">
+							Business operations built for people and AI agents.
+						</p>
+					</div>
+					<div class="footer-cols">
+						<div class="footer-col">
+							<span class="caption-3 footer-col-title">Explore</span>
+							<a class="caption-2" href="#why">Why Igniset</a>
+							<a class="caption-2" href="#how">How it works</a>
+							<a class="caption-2" href="#faq">FAQ</a>
+						</div>
+						<div class="footer-col">
+							<span class="caption-3 footer-col-title">Legal</span>
+							<a class="caption-2" href="/privacy/">Privacy</a>
+							<a class="caption-2" href="/terms/">Terms</a>
+						</div>
+					</div>
+				</div>
+				<div class="footer-bottom">
+					<p class="caption-4 footer-copy">
+						© {year} Igniset. All rights reserved. Igniset is a trademark.
+					</p>
+				</div>
+			</div>
+		</footer>
+
+		<script>
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			// Mobile menu toggle
+			const menuToggle = document.getElementById('menu-toggle');
+			const mobileMenu = document.getElementById('mobile-menu');
+			const mobileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.mobile-link'));
+
+			function setMenuOpen(open: boolean) {
+				if (!menuToggle || !mobileMenu) return;
+				menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+				menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+				menuToggle.classList.toggle('is-open', open);
+				if (open) {
+					mobileMenu.hidden = false;
+					mobileMenu.setAttribute('aria-hidden', 'false');
+					requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
+					mobileLinks.forEach((link, idx) => {
+						link.style.transitionDelay = `${Math.min(idx * 60, 360)}ms`;
+					});
+				} else {
+					mobileMenu.classList.remove('is-open');
+					mobileMenu.setAttribute('aria-hidden', 'true');
+					window.setTimeout(() => {
+						if (!menuToggle.classList.contains('is-open')) mobileMenu.hidden = true;
+					}, 300);
+				}
+			}
+
+			menuToggle?.addEventListener('click', () => {
+				setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+			});
+			mobileLinks.forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+
+			// Interactive operations demo
+			const scenarios = [
+				{
+					title: 'Restock threshold',
+					summary: 'Ceramic Mug demand rose over the past 31 days.',
+					key: 'Reorder point',
+					oldVal: '23',
+					newVal: '47',
+					note: 'Operations assistant · Owner approval',
+					approvedMsg: 'Reorder point updated to 47 for Ceramic Mug.',
+					declinedMsg: 'Suggestion declined. Reorder point stays at 23.',
+				},
+				{
+					title: 'Repeat order discount',
+					summary: 'Returning buyer placed a fifth order (#1084).',
+					key: 'Discount',
+					oldVal: '0%',
+					newVal: '8%',
+					note: 'Sales assistant · Manager approval',
+					approvedMsg: 'Discount of 8% applied to order #1084.',
+					declinedMsg: 'Suggestion declined. Order #1084 stays at 0%.',
+				},
+				{
+					title: 'Partial refund',
+					summary: 'One chipped item in a three piece shipment.',
+					key: 'Refund',
+					oldVal: '$42.50',
+					newVal: '$17.80',
+					note: 'Support assistant · Owner approval',
+					approvedMsg: 'Partial refund of $17.80 queued for buyer.',
+					declinedMsg: 'Suggestion declined. No refund was issued.',
+				},
+			];
+
+			const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.demo-tab'));
+			const body = document.getElementById('demo-body');
+			const titleEl = document.getElementById('demo-title');
+			const summaryEl = document.getElementById('demo-summary');
+			const keyEl = document.getElementById('demo-key');
+			const oldEl = document.getElementById('demo-old');
+			const newEl = document.getElementById('demo-new');
+			const noteEl = document.getElementById('demo-note');
+			const pill = document.getElementById('status-pill');
+			const changeBox = document.getElementById('change-box');
+			const approveBtn = document.getElementById('btn-approve');
+			const denyBtn = document.getElementById('btn-deny');
+			const undoBtn = document.getElementById('btn-undo');
+			const feedbackEl = document.getElementById('demo-feedback');
+
+			let activeIndex = 0;
+			let autoPaused = false;
+			let timer: number | undefined;
+
+			function setState(state: 'pending' | 'approved' | 'declined') {
+				const s = scenarios[activeIndex];
+				if (!pill || !changeBox || !approveBtn || !denyBtn || !undoBtn || !feedbackEl || !s) return;
+				pill.className = 'state-pill caption-3';
+				changeBox.className = 'change-panel';
+				if (state === 'pending') {
+					pill.textContent = 'Needs approval';
+					pill.classList.add('is-pending');
+					approveBtn.hidden = false;
+					denyBtn.hidden = false;
+					undoBtn.hidden = true;
+					feedbackEl.textContent = '';
+				} else if (state === 'approved') {
+					pill.textContent = 'Approved';
+					pill.classList.add('is-approved');
+					changeBox.classList.add('is-approved');
+					approveBtn.hidden = true;
+					denyBtn.hidden = true;
+					undoBtn.hidden = false;
+					undoBtn.textContent = 'Undo';
+					feedbackEl.textContent = s.approvedMsg;
+				} else {
+					pill.textContent = 'Declined';
+					pill.classList.add('is-declined');
+					changeBox.classList.add('is-declined');
+					approveBtn.hidden = true;
+					denyBtn.hidden = true;
+					undoBtn.hidden = false;
+					undoBtn.textContent = 'Reset';
+					feedbackEl.textContent = s.declinedMsg;
+				}
+			}
+
+			function showScenario(index: number) {
+				const s = scenarios[index];
+				if (!s || !body || !titleEl || !summaryEl || !keyEl || !oldEl || !newEl || !noteEl) return;
+				activeIndex = index;
+				tabs.forEach((t, i) => {
+					t.classList.toggle('is-active', i === index);
+					t.setAttribute('aria-selected', i === index ? 'true' : 'false');
+				});
+				const applyContent = () => {
+					titleEl.textContent = s.title;
+					summaryEl.textContent = s.summary;
+					keyEl.textContent = s.key;
+					oldEl.textContent = s.oldVal;
+					newEl.textContent = s.newVal;
+					noteEl.textContent = s.note;
+					setState('pending');
+				};
+				if (!reducedMotion) {
+					body.classList.add('is-switching');
+					window.setTimeout(() => {
+						applyContent();
+						body.classList.remove('is-switching');
+					}, 200);
+				} else {
+					applyContent();
+				}
+			}
+
+			function scheduleNext() {
+				window.clearInterval(timer);
+				if (reducedMotion || autoPaused) return;
+				timer = window.setInterval(() => showScenario((activeIndex + 1) % scenarios.length), 5200);
+			}
+
+			tabs.forEach((tab) => {
+				tab.addEventListener('click', () => {
+					autoPaused = false;
+					showScenario(Number(tab.dataset.demo ?? '0'));
+					scheduleNext();
+				});
+			});
+
+			approveBtn?.addEventListener('click', () => {
+				autoPaused = true;
+				window.clearInterval(timer);
+				setState('approved');
+			});
+			denyBtn?.addEventListener('click', () => {
+				autoPaused = true;
+				window.clearInterval(timer);
+				setState('declined');
+			});
+			undoBtn?.addEventListener('click', () => {
+				autoPaused = false;
+				setState('pending');
+				scheduleNext();
+			});
+
+			scheduleNext();
+
+			// Scroll reveals (IntersectionObserver, once only)
+			const reveals = document.querySelectorAll('.reveal');
+			if (!reducedMotion && 'IntersectionObserver' in window) {
+				const io = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-visible');
+								io.unobserve(entry.target);
+							}
+						}
+					},
+					{ threshold: 0.14 }
+				);
+				reveals.forEach((el) => io.observe(el));
+			} else {
+				reveals.forEach((el) => el.classList.add('is-visible'));
+			}
+		</script>
+
+		<style>
+			:root {
+				/* Spacing tokens (B2) */
+				--sp-0: 0;
+				--sp-25: 2px;
+				--sp-50: 4px;
+				--sp-75: 8px;
+				--sp-100: 12px;
+				--sp-200: 16px;
+				--sp-300: 24px;
+				--sp-400: 32px;
+				--sp-500: 40px;
+				--sp-600: 48px;
+				--sp-700: 64px;
+				--sp-800: 80px;
+				--sp-900: 96px;
+
+				/* Brand & surface palette (flat, no background gradients) */
+				--bg: #ffffff;
+				--bg-muted: #f7f7f9;
+				--ink: #14112b;
+				--ink-muted: #4d4766;
+				--ink-subtle: #6b6582;
+				--border: #e4e2eb;
+				--ember: #ff5a1f;
+				--ember-dark: #c93f0e;
+				--ember-soft: #fff0ea;
+				--ok: #047857;
+				--ok-soft: #d1fae5;
+				--warn: #b45309;
+				--warn-soft: #fef3c7;
+				--deny: #be123c;
+				--deny-soft: #ffe4e6;
+
+				/* Typography (B1: single primary typeface Geist) */
+				--font-sans: 'Geist', system-ui, sans-serif;
+				--font-mono: 'Geist Mono', ui-monospace, monospace;
+
+				/* Motion curve (B7) */
+				--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				margin: var(--sp-0);
+				background: var(--bg);
+				color: var(--ink);
+				font-family: var(--font-sans);
+				-webkit-font-smoothing: antialiased;
+				overflow-x: hidden;
+			}
+
+			a {
+				color: inherit;
+			}
+
+			/* Named Text Styles (B1) */
+			.heading-1 {
+				font-size: 3.75rem;
+				line-height: 1;
+				font-weight: 600;
+				letter-spacing: -0.03em;
+				text-wrap: balance;
+			}
+			.heading-2 {
+				font-size: 3rem;
+				line-height: 1;
+				font-weight: 600;
+				letter-spacing: -0.03em;
+				text-wrap: balance;
+			}
+			.heading-3 {
+				font-size: 2.25rem;
+				line-height: 2.5rem;
+				font-weight: 600;
+				letter-spacing: -0.025em;
+				text-wrap: balance;
+			}
+			.heading-5 {
+				font-size: 1.5rem;
+				line-height: 2rem;
+				font-weight: 600;
+				letter-spacing: -0.02em;
+			}
+			.title-1 {
+				font-size: 1.25rem;
+				line-height: 1.75rem;
+				font-weight: 500;
+				letter-spacing: -0.015em;
+			}
+			.title-2 {
+				font-size: 1.125rem;
+				line-height: 1.75rem;
+				font-weight: 500;
+			}
+			.title-3 {
+				font-size: 1rem;
+				line-height: 1.5rem;
+				font-weight: 500;
+			}
+			.title-4 {
+				font-size: 0.875rem;
+				line-height: 1.25rem;
+				font-weight: 500;
+			}
+			.body-2 {
+				font-size: 1rem;
+				line-height: 1.5rem;
+				font-weight: 500;
+				text-wrap: pretty;
+			}
+			.body-3 {
+				font-size: 1rem;
+				line-height: 1.5rem;
+				font-weight: 400;
+				text-wrap: pretty;
+			}
+			.body-5 {
+				font-size: 0.875rem;
+				line-height: 1.25rem;
+				font-weight: 500;
+			}
+			.body-6 {
+				font-size: 0.875rem;
+				line-height: 1.25rem;
+				font-weight: 400;
+				text-wrap: pretty;
+			}
+			.button-md {
+				font-size: 1rem;
+				line-height: 1.5rem;
+				font-weight: 600;
+			}
+			.button-sm {
+				font-size: 0.875rem;
+				line-height: 1.25rem;
+				font-weight: 600;
+			}
+			.button-Xsm {
+				font-size: 0.75rem;
+				line-height: 1rem;
+				font-weight: 600;
+			}
+			.caption-2 {
+				font-size: 0.875rem;
+				line-height: 1.25rem;
+				font-weight: 400;
+			}
+			.caption-3 {
+				font-size: 0.75rem;
+				line-height: 1rem;
+				font-weight: 600;
+			}
+			.caption-4 {
+				font-size: 0.75rem;
+				line-height: 1rem;
+				font-weight: 500;
+			}
+			.caption-5 {
+				font-size: 0.75rem;
+				line-height: 1rem;
+				font-weight: 400;
+			}
+
+			.skip-link {
+				position: fixed;
+				left: var(--sp-200);
+				top: var(--sp-200);
+				z-index: 100;
+				padding: var(--sp-75) var(--sp-100);
+				border-radius: 8px;
+				background: var(--ink);
+				color: #ffffff;
+				text-decoration: none;
+				transform: translateY(-200%);
+				transition: transform 300ms var(--ease-out);
+			}
+			.skip-link:focus {
+				transform: translateY(0);
+				outline: 2px solid var(--ember);
+				outline-offset: 2px;
+			}
+
+			.container {
+				width: min(1080px, calc(100% - var(--sp-600)));
+				margin: 0 auto;
+			}
+
+			/* Floating Navigation (B7) */
+			.nav-shell {
+				position: fixed;
+				top: var(--sp-200);
+				left: 0;
+				right: 0;
+				z-index: 40;
+				display: flex;
+				justify-content: center;
+				padding: 0 var(--sp-200);
+				pointer-events: none;
+			}
+
+			.floating-nav {
+				pointer-events: auto;
+				display: inline-flex;
+				align-items: center;
+				gap: var(--sp-400);
+				padding: var(--sp-100) var(--sp-300);
+				border-radius: 9999px;
+				background: rgba(255, 255, 255, 0.82);
+				backdrop-filter: blur(12px);
+				-webkit-backdrop-filter: blur(12px);
+				border: 1px solid var(--border);
+			}
+
+			.brand img {
+				display: block;
+				height: 24px;
+				width: auto;
+			}
+
+			.nav-links {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--sp-300);
+			}
+
+			.nav-link {
+				text-decoration: none;
+				color: var(--ink-muted);
+				transition: color 300ms var(--ease-out);
+			}
+			.nav-link:hover,
+			.nav-link:focus-visible {
+				color: var(--ink);
+			}
+
+			.btn-header {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: var(--sp-75) var(--sp-100);
+				border-radius: 9999px;
+				background: var(--ink);
+				color: #ffffff;
+				text-decoration: none;
+				transition: background-color 300ms var(--ease-out), transform 300ms var(--ease-out);
+			}
+			.btn-header:hover {
+				background: #231e42;
+			}
+			.btn-header:active {
+				transform: scale(0.98);
+			}
+
+			.menu-toggle {
+				display: none;
+				position: relative;
+				width: 36px;
+				height: 36px;
+				border-radius: 9999px;
+				border: 1px solid var(--border);
+				background: var(--bg);
+				cursor: pointer;
+				padding: 0;
+			}
+			.bar {
+				position: absolute;
+				left: 10px;
+				right: 10px;
+				height: 2px;
+				border-radius: 2px;
+				background: var(--ink);
+				transition: transform 500ms var(--ease-out);
+			}
+			.bar-1 {
+				transform: translateY(-4px);
+			}
+			.bar-2 {
+				transform: translateY(4px);
+			}
+			.menu-toggle.is-open .bar-1 {
+				transform: translateY(0) rotate(45deg);
+			}
+			.menu-toggle.is-open .bar-2 {
+				transform: translateY(0) rotate(-45deg);
+			}
+
+			/* Full-height Mobile Menu (B7) */
+			.mobile-menu {
+				position: fixed;
+				inset: 0;
+				z-index: 35;
+				background: rgba(255, 255, 255, 0.94);
+				backdrop-filter: blur(20px);
+				-webkit-backdrop-filter: blur(20px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				opacity: 0;
+				transition: opacity 300ms var(--ease-out);
+			}
+			.mobile-menu[hidden] {
+				display: none;
+			}
+			.mobile-menu.is-open {
+				opacity: 1;
+			}
+			.mobile-menu-inner {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: var(--sp-400);
+			}
+			.mobile-link {
+				text-decoration: none;
+				color: var(--ink);
+				opacity: 0;
+				transform: translateY(var(--sp-300));
+				transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+			}
+			.mobile-menu.is-open .mobile-link {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			/* Hero (B5) */
+			.hero {
+				padding: 144px 0 var(--sp-900);
+			}
+
+			.hero-grid {
+				display: grid;
+				grid-template-columns: 1.08fr 0.92fr;
+				gap: var(--sp-600);
+				align-items: center;
+			}
+
+			.status-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--sp-75);
+				padding: var(--sp-50) var(--sp-100);
+				margin-bottom: var(--sp-300);
+				border-radius: 9999px;
+				border: 1px solid var(--border);
+				background: var(--bg-muted);
+				color: var(--ink-muted);
+			}
+
+			.pulse-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 9999px;
+				background: var(--ember);
+			}
+
+			/* Light theme hero heading text gradient (B5) */
+			.hero-heading {
+				margin: 0 0 var(--sp-300);
+				max-width: 680px;
+				background: linear-gradient(90deg, #000000 0%, #666666 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.hero-sub {
+				margin: 0 0 var(--sp-400);
+				max-width: 680px;
+				color: var(--ink-muted);
+			}
+
+			.hero-cta-wrap {
+				margin-bottom: var(--sp-200);
+			}
+
+			.btn-primary,
+			.btn-cta {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: var(--sp-75) var(--sp-100);
+				border-radius: 8px;
+				text-decoration: none;
+				transition: background-color 300ms var(--ease-out), transform 300ms var(--ease-out);
+			}
+
+			.btn-primary {
+				background: var(--ink);
+				color: #ffffff;
+			}
+			.btn-primary:hover {
+				background: #231e42;
+			}
+
+			.btn-cta {
+				background: var(--ember);
+				color: #ffffff;
+			}
+			.btn-cta:hover {
+				background: #e64d16;
+			}
+
+			.btn-primary:active,
+			.btn-cta:active,
+			.btn-gate:active,
+			.demo-tab:active {
+				transform: scale(0.98);
+			}
+
+			:focus-visible {
+				outline: 2px solid var(--ember);
+				outline-offset: 2px;
+			}
+
+			.hero-proof {
+				margin: 0;
+				color: var(--ink-subtle);
+			}
+
+			/* Nested radius demo card (B3: outer 16px, padding 8px -> inner 8px) */
+			.demo-outer {
+				background: var(--bg-muted);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: var(--sp-75);
+			}
+
+			.demo-tabs {
+				display: flex;
+				gap: var(--sp-50);
+				margin-bottom: var(--sp-75);
+			}
+
+			.demo-tab {
+				flex: 1;
+				padding: var(--sp-75) var(--sp-100);
+				border-radius: 8px;
+				border: 1px solid transparent;
+				background: transparent;
+				color: var(--ink-subtle);
+				cursor: pointer;
+				transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out),
+					border-color 300ms var(--ease-out), transform 300ms var(--ease-out);
+			}
+			.demo-tab:hover {
+				color: var(--ink);
+			}
+			.demo-tab.is-active {
+				background: var(--bg);
+				border-color: var(--border);
+				color: var(--ink);
+			}
+
+			.demo-inner {
+				background: var(--bg);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: var(--sp-300);
+				transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+			}
+			.demo-inner.is-switching {
+				opacity: 0;
+				transform: translateY(4px);
+			}
+
+			.demo-top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--sp-100);
+				margin-bottom: var(--sp-75);
+			}
+			.demo-title {
+				color: var(--ink);
+			}
+
+			.state-pill {
+				padding: var(--sp-50) var(--sp-75);
+				border-radius: 9999px;
+				white-space: nowrap;
+			}
+			.state-pill.is-pending {
+				background: var(--warn-soft);
+				color: var(--warn);
+			}
+			.state-pill.is-approved {
+				background: var(--ok-soft);
+				color: var(--ok);
+			}
+			.state-pill.is-declined {
+				background: var(--deny-soft);
+				color: var(--deny);
+			}
+
+			.demo-summary {
+				margin: 0 0 var(--sp-200);
+				color: var(--ink-muted);
+			}
+
+			.change-panel {
+				background: var(--ink);
+				color: #ffffff;
+				border-radius: 8px;
+				padding: var(--sp-200);
+				margin-bottom: var(--sp-200);
+				border: 1px solid var(--ink);
+				transition: border-color 300ms var(--ease-out), opacity 300ms var(--ease-out);
+			}
+			.change-panel.is-approved {
+				border-color: #059669;
+			}
+			.change-panel.is-declined {
+				opacity: 0.72;
+				border-color: #e11d48;
+			}
+
+			.change-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--sp-200);
+				margin-bottom: var(--sp-50);
+			}
+			.change-key {
+				color: #d4d1e0;
+			}
+			.mono-num {
+				font-family: var(--font-mono);
+				font-size: 0.875rem;
+				line-height: 1.25rem;
+				font-weight: 600;
+				font-variant-numeric: tabular-nums;
+				display: inline-flex;
+				align-items: center;
+				gap: var(--sp-75);
+			}
+			.val-old {
+				color: #fda4af;
+				text-decoration: line-through;
+			}
+			.val-arrow {
+				color: #9e97b5;
+			}
+			.val-new {
+				color: #6ee7b7;
+			}
+			.change-note {
+				margin: 0;
+				color: #b8b3c9;
+			}
+
+			.demo-actions {
+				display: flex;
+				gap: var(--sp-75);
+			}
+			.btn-gate {
+				padding: var(--sp-75) var(--sp-100);
+				border-radius: 8px;
+				border: 1px solid transparent;
+				cursor: pointer;
+				transition: background-color 300ms var(--ease-out), border-color 300ms var(--ease-out),
+					transform 300ms var(--ease-out);
+			}
+			.btn-approve {
+				background: var(--ink);
+				color: #ffffff;
+			}
+			.btn-approve:hover {
+				background: #231e42;
+			}
+			.btn-decline {
+				background: var(--bg-muted);
+				border-color: var(--border);
+				color: var(--ink);
+			}
+			.btn-decline:hover {
+				border-color: #c5c1d1;
+			}
+			.btn-undo {
+				background: var(--ember-soft);
+				border-color: #ffc5ad;
+				color: var(--ember-dark);
+			}
+			.demo-feedback {
+				margin: var(--sp-100) 0 0;
+				min-height: 16px;
+				color: var(--ink-subtle);
+			}
+
+			/* Sections */
+			.section {
+				padding: var(--sp-900) 0;
+			}
+			.section-muted {
+				background: var(--bg-muted);
+			}
+			.section-heading {
+				margin: 0 0 var(--sp-500);
+				max-width: 680px;
+			}
+
+			/* Problem Cards */
+			.problem-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: var(--sp-200);
+			}
+			/* Problem Cards & 2D SVG Scenes */
+			.card {
+				background: var(--bg);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: var(--sp-200);
+				display: flex;
+				flex-direction: column;
+			}
+			.scene-frame {
+				background: var(--bg-muted);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				margin-bottom: var(--sp-200);
+				overflow: hidden;
+			}
+			.scene-svg {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+
+			/* Scene 1: Agent navigates nested ERP menus and bounces off lock */
+			.erp-agent {
+				animation: erp-try 4.2s var(--ease-out) infinite;
+			}
+			.erp-lock {
+				transform-box: fill-box;
+				transform-origin: center;
+				animation: erp-block 4.2s var(--ease-out) infinite;
+			}
+			@keyframes erp-try {
+				0% {
+					transform: translate(58px, 51px);
+					opacity: 0;
+				}
+				12% {
+					transform: translate(58px, 51px);
+					opacity: 1;
+				}
+				34% {
+					transform: translate(136px, 73px);
+					opacity: 1;
+				}
+				56% {
+					transform: translate(190px, 77px);
+					opacity: 1;
+				}
+				66% {
+					transform: translate(172px, 77px);
+					opacity: 1;
+				}
+				86% {
+					transform: translate(172px, 77px);
+					opacity: 0;
+				}
+				100% {
+					transform: translate(58px, 51px);
+					opacity: 0;
+				}
+			}
+			@keyframes erp-block {
+				0%, 52%, 72%, 100% {
+					transform: translateX(0);
+				}
+				56% {
+					transform: translateX(4px);
+				}
+				62% {
+					transform: translateX(-3px);
+				}
+				68% {
+					transform: translateX(2px);
+				}
+			}
+
+			/* Scene 2: Direct cell edit silently flips live business rule to broken */
+			.crud-cell {
+				animation: cell-pulse 4.2s var(--ease-out) infinite;
+			}
+			.crud-beam {
+				animation: beam-flash 4.2s var(--ease-out) infinite;
+			}
+			.rule-ok {
+				animation: show-ok 4.2s var(--ease-out) infinite;
+			}
+			.rule-bad {
+				animation: show-bad 4.2s var(--ease-out) infinite;
+			}
+			@keyframes cell-pulse {
+				0%, 15%, 100% {
+					opacity: 0.35;
+				}
+				25%, 75% {
+					opacity: 1;
+				}
+			}
+			@keyframes beam-flash {
+				0%, 28%, 85%, 100% {
+					opacity: 0;
+				}
+				40%, 75% {
+					opacity: 1;
+				}
+			}
+			@keyframes show-ok {
+				0%, 42%, 88%, 100% {
+					opacity: 1;
+				}
+				46%, 82% {
+					opacity: 0;
+				}
+			}
+			@keyframes show-bad {
+				0%, 42%, 88%, 100% {
+					opacity: 0;
+				}
+				46%, 82% {
+					opacity: 1;
+				}
+			}
+
+			/* Scene 3: Packet hops from Orders -> Chat -> drops into gap before Sheet */
+			.glue-packet {
+				animation: packet-drop 4.2s var(--ease-out) infinite;
+			}
+			.glue-warn {
+				animation: warn-blink 4.2s var(--ease-out) infinite;
+			}
+			@keyframes packet-drop {
+				0% {
+					transform: translate(62px, 50px);
+					opacity: 0;
+				}
+				12% {
+					transform: translate(62px, 50px);
+					opacity: 1;
+				}
+				38% {
+					transform: translate(134px, 40px);
+					opacity: 1;
+				}
+				58% {
+					transform: translate(180px, 52px);
+					opacity: 1;
+				}
+				78% {
+					transform: translate(184px, 114px) rotate(24deg);
+					opacity: 0;
+				}
+				100% {
+					transform: translate(62px, 50px);
+					opacity: 0;
+				}
+			}
+			@keyframes warn-blink {
+				0%, 60%, 92%, 100% {
+					opacity: 0.3;
+				}
+				70%, 86% {
+					opacity: 1;
+				}
+			}
+			.card-tag {
+				align-self: flex-start;
+				display: inline-block;
+				padding: var(--sp-50) var(--sp-75);
+				border-radius: 9999px;
+				background: var(--ember-soft);
+				color: var(--ember-dark);
+				margin-bottom: var(--sp-200);
+			}
+			.card-line {
+				margin: 0 0 var(--sp-75);
+				color: var(--ink);
+			}
+			.card-detail {
+				margin: 0;
+				color: var(--ink-muted);
+			}
+
+			/* Loops Flow with 2D SVG Scenes */
+			.loops-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: var(--sp-200);
+			}
+			.loop-card {
+				display: flex;
+				flex-direction: column;
+				border-radius: 16px;
+				padding: var(--sp-200);
+				border: 1px solid var(--border);
+			}
+			.loop-card.is-build {
+				background: var(--bg);
+			}
+			.loop-card.is-operate {
+				background: var(--ink);
+				border-color: var(--ink);
+				color: #ffffff;
+			}
+			.loop-scene {
+				background: var(--bg-muted);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				margin-bottom: var(--sp-300);
+				overflow: hidden;
+			}
+			.loop-scene.is-dark {
+				background: #1a1636;
+				border-color: #2c2650;
+			}
+			.loop-body {
+				display: flex;
+				flex-direction: column;
+				gap: var(--sp-100);
+				padding: 0 var(--sp-75) var(--sp-75);
+			}
+			.loop-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--sp-100);
+			}
+			.loop-name {
+				margin: 0;
+			}
+			.loop-pill {
+				padding: var(--sp-50) var(--sp-75);
+				border-radius: 9999px;
+				background: var(--bg-muted);
+				border: 1px solid var(--border);
+				color: var(--ink-muted);
+			}
+			.loop-pill.is-ember-pill {
+				background: #3d1d12;
+				border-color: var(--ember);
+				color: #ffc2ab;
+			}
+			.loop-desc {
+				margin: 0 0 var(--sp-100);
+				color: var(--ink-muted);
+			}
+			.is-operate .loop-desc {
+				color: #c5c1d1;
+			}
+
+			.flow-track {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--sp-75);
+			}
+			.flow-step {
+				padding: var(--sp-50) var(--sp-75);
+				border-radius: 8px;
+				border: 1px solid var(--border);
+				background: var(--bg-muted);
+				color: var(--ink);
+			}
+			.flow-step.is-soft {
+				background: #eef2ff;
+				border-color: #c7d2fe;
+			}
+			.is-operate .flow-step {
+				background: #221d42;
+				border-color: #352f5c;
+				color: #ffffff;
+			}
+			.flow-step.is-ember {
+				background: #3d1d12;
+				border-color: var(--ember);
+				color: #ffc2ab;
+			}
+			.flow-arrow {
+				color: var(--ink-subtle);
+			}
+			.is-operate .flow-arrow {
+				color: #8b85a1;
+			}
+
+			/* Build 2D animation */
+			.build-pulse {
+				animation: build-flow 4.8s var(--ease-out) infinite;
+			}
+			.build-scan {
+				animation: build-scan-line 4.8s var(--ease-out) infinite;
+			}
+			.build-ok {
+				animation: build-ok-pop 4.8s var(--ease-out) infinite;
+			}
+			.build-live {
+				animation: build-live-glow 4.8s var(--ease-out) infinite;
+			}
+			.build-revert {
+				animation: build-revert-hint 4.8s var(--ease-out) infinite;
+			}
+			@keyframes build-flow {
+				0% {
+					transform: translate(116px, 75px);
+					opacity: 0;
+				}
+				10% {
+					transform: translate(116px, 75px);
+					opacity: 1;
+				}
+				30% {
+					transform: translate(156px, 75px);
+					opacity: 1;
+				}
+				54% {
+					transform: translate(264px, 75px);
+					opacity: 0;
+				}
+				58% {
+					transform: translate(264px, 75px);
+					opacity: 1;
+				}
+				76% {
+					transform: translate(304px, 75px);
+					opacity: 1;
+				}
+				86%, 100% {
+					transform: translate(304px, 75px);
+					opacity: 0;
+				}
+			}
+			@keyframes build-scan-line {
+				0%, 24%, 56%, 100% {
+					transform: translateY(0);
+					opacity: 0;
+				}
+				30% {
+					transform: translateY(0);
+					opacity: 1;
+				}
+				48% {
+					transform: translateY(22px);
+					opacity: 1;
+				}
+			}
+			@keyframes build-ok-pop {
+				0%, 44%, 92%, 100% {
+					opacity: 0.25;
+				}
+				52%, 86% {
+					opacity: 1;
+				}
+			}
+			@keyframes build-live-glow {
+				0%, 72%, 95%, 100% {
+					opacity: 0.35;
+				}
+				78%, 90% {
+					opacity: 1;
+				}
+			}
+			@keyframes build-revert-hint {
+				0%, 74%, 100% {
+					opacity: 0.25;
+				}
+				84%, 94% {
+					opacity: 1;
+				}
+			}
+
+			/* Operate 2D animation */
+			.op-pulse {
+				animation: op-flow 4.8s var(--ease-out) infinite;
+			}
+			.op-wait {
+				animation: op-wait-state 4.8s var(--ease-out) infinite;
+			}
+			.op-pass {
+				animation: op-pass-state 4.8s var(--ease-out) infinite;
+			}
+			.op-record {
+				animation: op-record-lit 4.8s var(--ease-out) infinite;
+			}
+			@keyframes op-flow {
+				0% {
+					transform: translate(112px, 103px);
+					opacity: 0;
+				}
+				10% {
+					transform: translate(112px, 103px);
+					opacity: 1;
+				}
+				22% {
+					transform: translate(134px, 75px);
+					opacity: 1;
+				}
+				34% {
+					transform: translate(156px, 75px);
+					opacity: 1;
+				}
+				56% {
+					transform: translate(156px, 75px);
+					opacity: 0;
+				}
+				62% {
+					transform: translate(264px, 75px);
+					opacity: 1;
+				}
+				78% {
+					transform: translate(304px, 75px);
+					opacity: 1;
+				}
+				88%, 100% {
+					transform: translate(304px, 75px);
+					opacity: 0;
+				}
+			}
+			@keyframes op-wait-state {
+				0%, 54%, 92%, 100% {
+					opacity: 1;
+				}
+				58%, 88% {
+					opacity: 0;
+				}
+			}
+			@keyframes op-pass-state {
+				0%, 54%, 92%, 100% {
+					opacity: 0;
+				}
+				58%, 88% {
+					opacity: 1;
+				}
+			}
+			@keyframes op-record-lit {
+				0%, 74%, 95%, 100% {
+					opacity: 0.35;
+				}
+				80%, 92% {
+					opacity: 1;
+				}
+			}
+
+			/* Capabilities grid */
+			.cap-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: var(--sp-200);
+				margin-top: var(--sp-300);
+			}
+			.cap-card {
+				background: var(--bg);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: var(--sp-300);
+			}
+			.cap-title {
+				margin: 0 0 var(--sp-75);
+				color: var(--ink);
+			}
+			.cap-body {
+				margin: 0;
+				color: var(--ink-muted);
+			}
+
+			/* FAQ */
+			.faq-wrap {
+				max-width: 760px;
+			}
+			.faq-list {
+				display: flex;
+				flex-direction: column;
+				gap: var(--sp-100);
+			}
+			.faq-item {
+				background: var(--bg);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: var(--sp-200) var(--sp-300);
+			}
+			.faq-q {
+				cursor: pointer;
+				list-style: none;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--sp-200);
+			}
+			.faq-q::-webkit-details-marker {
+				display: none;
+			}
+			.faq-q::after {
+				content: '+';
+				font-family: var(--font-mono);
+				color: var(--ink-subtle);
+				transition: transform 300ms var(--ease-out);
+			}
+			.faq-item[open] .faq-q::after {
+				transform: rotate(45deg);
+				color: var(--ember);
+			}
+			.faq-a {
+				margin: var(--sp-100) 0 0;
+				color: var(--ink-muted);
+			}
+
+			/* Closing CTA */
+			.section-cta {
+				background: var(--ink);
+				color: #ffffff;
+			}
+			.cta-wrap {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: var(--sp-300);
+			}
+			.cta-heading {
+				margin: 0;
+				max-width: 680px;
+			}
+			.cta-sub {
+				margin: 0;
+				max-width: 680px;
+				color: #c5c1d1;
+			}
+
+			/* Footer */
+			.site-footer {
+				background: var(--ink);
+				color: #a5a0b8;
+				padding: var(--sp-600) 0 var(--sp-400);
+			}
+			.footer-top {
+				display: flex;
+				align-items: flex-start;
+				justify-content: space-between;
+				gap: var(--sp-600);
+				padding-bottom: var(--sp-500);
+			}
+			.footer-brand {
+				display: flex;
+				flex-direction: column;
+				gap: var(--sp-100);
+				max-width: 280px;
+			}
+			.footer-brand img {
+				display: block;
+				height: 24px;
+				width: auto;
+			}
+			.footer-tagline {
+				margin: 0;
+				color: #b8b3c9;
+			}
+			.footer-cols {
+				display: flex;
+				gap: var(--sp-700);
+			}
+			.footer-col {
+				display: flex;
+				flex-direction: column;
+				gap: var(--sp-100);
+			}
+			.footer-col-title {
+				color: #ffffff;
+				margin-bottom: var(--sp-50);
+			}
+			.footer-col a {
+				text-decoration: none;
+				color: #b8b3c9;
+				transition: color 300ms var(--ease-out);
+			}
+			.footer-col a:hover {
+				color: #ffffff;
+			}
+			.footer-bottom {
+				padding-top: var(--sp-300);
+				border-top: 1px solid #282346;
+			}
+			.footer-copy {
+				margin: 0;
+				color: #8b85a1;
+			}
+
+			/* Scroll reveal (B7) */
+			.reveal {
+				opacity: 0;
+				transform: translateY(var(--sp-400));
+				transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+			}
+			.reveal.is-visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.reveal {
+					transform: none;
+					transition: opacity 300ms var(--ease-out);
+				}
+				.demo-inner,
+				.mobile-link {
+					transform: none !important;
+					transition: opacity 300ms var(--ease-out);
+				}
+				.erp-agent,
+				.erp-lock,
+				.crud-cell,
+				.crud-beam,
+				.rule-ok,
+				.rule-bad,
+				.glue-packet,
+				.glue-warn,
+				.build-pulse,
+				.build-scan,
+				.build-ok,
+				.build-live,
+				.build-revert,
+				.op-pulse,
+				.op-wait,
+				.op-pass,
+				.op-record {
+					animation: none !important;
+				}
+			}
+
+			@media (max-width: 900px) {
+				.heading-1 {
+					font-size: 2.25rem;
+					line-height: 2.5rem;
+				}
+				.heading-2 {
+					font-size: 1.875rem;
+					line-height: 2.25rem;
+				}
+				.heading-3 {
+					font-size: 1.5rem;
+					line-height: 2rem;
+				}
+				.container {
+					width: calc(100% - var(--sp-400));
+				}
+				.nav-links,
+				.btn-header {
+					display: none;
+				}
+				.menu-toggle {
+					display: inline-block;
+				}
+				.floating-nav {
+					gap: var(--sp-200);
+					padding: var(--sp-75) var(--sp-75) var(--sp-75) var(--sp-200);
+				}
+				.hero {
+					padding: 112px 0 var(--sp-700);
+				}
+				.hero-grid,
+				.problem-grid,
+				.loops-grid,
+				.cap-grid {
+					grid-template-columns: 1fr;
+				}
+				.footer-top {
+					flex-direction: column;
+					gap: var(--sp-400);
+				}
+				.footer-cols {
+					gap: var(--sp-600);
+				}
+			}
+		</style>
+	</body>
+</html>
